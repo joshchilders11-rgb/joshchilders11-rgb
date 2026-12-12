@@ -57,11 +57,25 @@ def test_missing_value_stops_the_build():
         build.readme(broken)
 
 
-@pytest.mark.parametrize("i", [0, 1])
-def test_result_sentence_matches_the_project_when_it_is_checked_out_next_door(i):
-    c = CARDS["cards"][i]
-    repo = ROOT.parent / c["link"].rsplit("/", 1)[1]
-    if not (repo / c["one_line_script"]).exists():
+# The script that prints each project's sentence is fixed here, never read from cards.json,
+# so editing the data file cannot make the tests run a different program.
+ONE_LINE = {"nc-coal-plant-proximity": "src/readme_tables.py",
+            "nc-datacenter-construction-detection": "src/build_readme.py"}
+
+
+def test_cards_name_only_the_known_one_line_scripts():
+    for c in CARDS["cards"]:
+        if "one_line_script" in c:
+            assert ONE_LINE.get(c["link"].rsplit("/", 1)[1]) == c["one_line_script"]
+
+
+@pytest.mark.parametrize("name", sorted(ONE_LINE))
+def test_result_sentence_matches_the_project_when_it_is_checked_out_next_door(name):
+    card = next(c for c in CARDS["cards"] if c["link"] == f"https://github.com/joshchilders11-rgb/{name}")
+    repo = (ROOT.parent / name).resolve()
+    script = (repo / ONE_LINE[name]).resolve()
+    assert script.is_relative_to(repo)
+    if not script.exists():
         pytest.skip("project repository is not checked out next to this one")
-    out = subprocess.run([sys.executable, str(repo / c["one_line_script"]), "--one-line"], capture_output=True, text=True, check=True)
-    assert out.stdout.strip() == c["result"]
+    out = subprocess.run([sys.executable, str(script), "--one-line"], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == card["result"]
