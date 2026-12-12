@@ -1,0 +1,36 @@
+{
+  "_how_to_edit": "Edit this file, then run: python build.py. The README is generated; do not edit it by hand. Result sentences for the first two cards are the ones each project prints with --one-line.",
+  "intro": "Reproducible mapping projects on power plants and data centers in North Carolina, each with its sources, its tests and a plain account of what did not work.",
+  "about": "Josh Childers, M.S. student, North Carolina State University.",
+  "contact": "GitHub: https://github.com/joshchilders11-rgb",
+  "cards": [
+    {
+      "title": "Coal plant proximity",
+      "link": "https://github.com/joshchilders11-rgb/nc-coal-plant-proximity",
+      "image": "images/coal_plant_proximity.png",
+      "alt": "Bar chart of estimated residents by plant, ring and method",
+      "one_line_script": "src/readme_tables.py",
+      "result": "Within 5 miles of each plant the 2020 Census block count runs from 2,501 to 35,171 people and the block-group estimate stays within 19% of it, but inside 1 mile a land-cover method gives about six times the block count at Mayo."
+    },
+    {
+      "title": "Data-center construction from satellites",
+      "link": "https://github.com/joshchilders11-rgb/nc-datacenter-construction-detection",
+      "image": "images/construction_detection.png",
+      "alt": "Map of North Carolina data-center sites colored by result",
+      "one_line_script": "src/build_readme.py",
+      "result": "A rule fixed before any image was read found the clearing at 4 of 13 sites with a construction date on the public record, against a target of 80 percent, with 3 false alarms on 32 undeveloped parcels."
+    },
+    {
+      "title": "North Carolina data center moratoria",
+      "link": "https://github.com/joshchilders11-rgb/nc-data-center-moratoria",
+      "image": "images/moratoria.png",
+      "alt": "Map of North Carolina counties and towns colored by moratorium status",
+      "result": "A sourced table of every North Carolina county and town data-center moratorium, with a test of whether neighboring counties adopt them together."
+    }
+  ],
+  "in_progress": {
+    "title": "North Carolina data-center site tracker",
+    "link": "https://github.com/joshchilders11-rgb/nc-datacenter-tracker",
+    "text": "A tracker of announced data-center sites in North Carolina, built from public records and satellite images, with a person making every status call. No site status has been set yet."
+  }
+}
