@@ -36,11 +36,14 @@ def test_each_card_has_its_picture_title_result_and_link():
         assert re.fullmatch(r"https://github\.com/joshchilders11-rgb/[a-z0-9-]+", c["link"])
 
 
-def test_tracker_is_listed_as_in_progress_and_not_as_a_card():
+def test_tracker_is_listed_as_in_progress_in_plain_text_with_no_link():
+    # The tracker repo is private, so a link to it would give visitors a 404.
     text = build.readme(CARDS)
     p = CARDS["in_progress"]
-    assert f"**[{p['title']}]({p['link']})** (in progress)" in text
-    assert p["link"] not in "".join(c["link"] for c in CARDS["cards"])
+    assert "link" not in p
+    assert f"**{p['title']}** (in progress, not yet public)." in text
+    assert "nc-datacenter-tracker" not in text
+    assert "nc-datacenter-tracker" not in json.dumps(CARDS)
 
 
 def test_no_relative_links_and_no_dashes_used_as_punctuation():

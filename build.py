@@ -30,7 +30,7 @@ def readme(cards):
     p = cards["in_progress"]
     lines = [NOTE, need(cards, "intro", "the file"), "", "## Projects", "",
              "| | Project | Result | Link |", "|---|---|---|---|", *[card_row(c) for c in cards["cards"]], "",
-             f"**[{need(p, 'title', 'in_progress')}]({need(p, 'link', 'in_progress')})** (in progress). {need(p, 'text', 'in_progress')}", "",
+             f"**{need(p, 'title', 'in_progress')}** (in progress, not yet public). {need(p, 'text', 'in_progress')}", "",
              "## About", "", need(cards, "about", "the file"), "", f"Contact: {need(cards, 'contact', 'the file')}", ""]
     return "\n".join(lines)
 

@@ -30,7 +30,6 @@
   ],
   "in_progress": {
     "title": "North Carolina data-center site tracker",
-    "link": "https://github.com/joshchilders11-rgb/nc-datacenter-tracker",
     "text": "A tracker of announced data-center sites in North Carolina, built from public records and satellite images, with a person making every status call. No site status has been set yet."
   }
 }
